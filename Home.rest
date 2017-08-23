@@ -1,0 +1,12 @@
+Welcome to the maxLength wiki!
+写一个与input加上maxLength表现一致的代码：
+ function promiseNum(id,num){
+            $(id).bind("input propertychange", function() { 
+            var a=$(id).val();
+            if(a.length>num){
+            $(id).val($(id).val().substr(0,num));
+                }
+
+            }); 
+        }
+重点是可以解决input加上maxLength不满足低版本ie浏览器的问题。之前试过用keyup，keydown，发现都不行，这个表现最完美。
